@@ -271,15 +271,149 @@ input{width:100%;padding:9px 12px;background:var(--input);border:1px solid var(-
 }
 @media(max-width:370px){.page{width:calc(100% - 32px)}.brand{font-size:14px}.brand svg{width:18px}.sync{font-size:10.5px;margin-right:0}.icon{width:38px}.entry{grid-template-columns:46px minmax(0,1fr) 17px;gap:10px}.entry b{font-size:17px}.entry small,#today{font-size:12.5px}.pic svg{max-height:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+@media(min-width:651px){html{scrollbar-gutter:stable}}
+#toast{width:max-content;pointer-events:none}
+button:disabled{cursor:default}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sync:disabled{opacity:1}
+.sync:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.sync[data-state=conflict]:before{background:var(--warn)}
+.intro{padding-bottom:clamp(22px,3.7vh,39px)}
+.viewBar,.switcher,.iconChoice,.iconControls,.pickActions,.orderRow,.orderSection,.orderMove,.toggleLabel,.editorIcon{display:flex;align-items:center}
+.viewBar{justify-content:space-between;gap:8px;margin-bottom:30px}
+.switcher,.iconChoice{gap:3px;background:var(--on);border-radius:12px;padding:4px}
+.viewBar button,.iconChoice button,.pickActions button{font-size:14px;font-weight:700;min-height:37px;gap:8px;padding:8px 15px;border-radius:9px;color:var(--sub);transition:background .16s,color .16s}
+.viewBar .i,.iconChoice .i,.pickActions .i{width:17px;height:17px}
+.switcher [aria-pressed=true],.iconChoice [aria-pressed=true]{color:var(--fg);background:var(--panel);box-shadow:0 1px 4px #07071129}
+:root[data-theme=dark] :is(.switcher,.iconChoice) [aria-pressed=true]{background:#3b354a;color:#ede6ff}
+#organize{padding:8px 6px 8px 12px;color:var(--fg)}
+#organize .i{color:var(--accent);width:18px;height:18px}
+.pic{min-width:0}
+.pic img{display:block;object-fit:contain;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;grid-area:1/1}
+.pic.withImage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.entry .info{min-width:0}
+#appSections.gallery .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;row-gap:1px;margin-top:11px}
+#appSections.gallery .rows.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery .entry{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:13px;padding:22px 10px 24px;min-width:0}
+.gallery .entry:before{inset:4px -5px 5px}
+.gallery .entry .pic{width:108px;height:98px;max-width:100%;font-size:65px}
+.gallery .entry .pic svg{max-height:98px}
+.gallery .entry .i{position:absolute;right:7px;top:17px;width:17px;height:17px;opacity:.85}
+.gallery .info{width:100%}
+.gallery .entry b{font-size:19px;line-height:1.27}
+.gallery .entry small{font-size:14px;text-wrap:pretty;max-width:245px;margin:5px auto 0}
+.empty{padding:26px 6px;color:var(--sub);font-size:15px}
+dialog{width:min(565px,100% - 32px)}
+.content{min-height:0;position:relative}
+.editTop,.actions,#error{flex:none}
+details[open] .i{transform:none}
+details[open] summary>.i{transform:rotate(180deg)}
+summary .pic{flex:none}
+summary .pic img{max-height:34px}
+summary small{color:var(--sub);font-size:12px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+summary strong{min-width:0}
+.grid{grid-template-columns:1fr;gap:13px}
+.grid label{grid-column:1/-1;font-weight:700}
+.grid input{font-weight:400}
+.editorIcon{align-items:center;gap:18px;border-block:1px solid var(--line);padding:14px 0 16px}
+.editorIcon>.pic{width:86px;height:80px;font-size:52px;flex:none}
+.editorIcon>.pic svg{max-height:100%}
+.iconControls{min-width:0;flex:1;align-items:stretch;flex-direction:column;gap:10px}
+.iconChoice{align-self:flex-start}
+.iconChoice button,.pickActions button{font-size:13px;min-height:36px;gap:6px;padding:7px 12px}
+.iconControls .emojiField span{display:none}
+.iconControls .emojiField input{font-size:18px}
+.pickActions{gap:8px;flex-wrap:wrap}
+.pickActions .uploadAction{color:var(--fg);border:1px solid var(--line);min-height:41px}
+.pickActions .clearIcon{color:var(--warn);padding-inline:7px}
+.imageMenu{min-width:0}
+.imageMenu p{font-size:12.5px;margin-top:6px;color:var(--sub);line-height:1.42;overflow-wrap:anywhere}
+.imageMenu p[data-error=true]{color:var(--warn)}
+.imageMenu .toggleLabel{font-weight:400;font-size:13px;gap:7px;min-height:33px;margin-top:4px}
+.toggleLabel{flex-direction:row;cursor:pointer;font-size:15px;gap:10px;color:var(--fg);line-height:1.3}
+.toggleLabel input{width:18px;height:18px;min-height:0;accent-color:var(--accent);padding:0;cursor:pointer;flex:none;margin:0}
+#orderPane{padding-top:19px}
+#orderTip{margin:9px 0 10px;font-size:14px;line-height:1.42;color:var(--sub)}
+.orderSection{gap:6px;margin-top:13px;border-bottom:1px solid var(--line)}
+.orderSection strong{flex:1;font-size:12px;overflow-wrap:anywhere;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;padding-block:9px}
+.orderRow{min-height:65px;gap:11px;border-bottom:1px solid var(--line);background:var(--panel)}
+.orderRow strong{min-width:0;flex:1;line-height:1.24;font-size:16px;letter-spacing:-.35px;overflow-wrap:anywhere;padding-block:8px}
+.orderRow .pic{width:36px;flex:none;height:36px;font-size:26px}
+.orderRow .pic svg{max-height:36px}
+.handle,.orderMove button{height:41px;width:41px;flex:none;color:var(--sub);border-radius:9px}
+.handle{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;margin-left:-7px}
+.orderMove{gap:3px;margin-right:-5px}
+.orderMove .i{height:19px;width:19px}
+.orderMove button{color:var(--fg)}
+.orderMove button:disabled{opacity:.2}
+.orderSection .orderMove button{height:36px;color:var(--accent)}
+.moving{opacity:.24;background:var(--on)}
+.ghost{position:fixed;pointer-events:none;z-index:3;box-shadow:0 6px 25px #0806103b;border-radius:11px;outline:1px solid var(--accent);border-color:transparent;opacity:.99;will-change:top}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#review p{font-size:14px;color:var(--sub);margin:15px 0;overflow-wrap:anywhere}
+#review #reviewInfo{color:var(--warn)}
+#compare b{font-size:14px;color:var(--accent)}
+#compare p{margin:4px 0 18px;color:var(--fg)}
+@media(hover:hover){.viewBar button:hover,#organize:hover,.iconChoice button:hover,.pickActions button:hover,.handle:hover,.orderMove button:not(:disabled):hover{color:var(--accent);background:var(--on)}}
+@media(max-width:650px){
+ .intro{padding:31px 0 25px}
+ .viewBar{margin-bottom:24px}
+ .viewBar button{padding:8px 12px;font-size:13.5px;gap:6px}
+ #organize{padding-right:0}
+ #appSections.gallery .rows{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:5px}
+ .gallery .entry{gap:12px;padding:20px 4px}
+ .gallery .entry .pic{width:82px;height:76px;font-size:49px}
+ .gallery .entry .pic svg{max-height:76px}
+ .gallery .entry .i{top:12px;right:1px;height:15px;width:15px}
+ .gallery .entry b{font-size:17px}
+ .gallery .entry small{font-size:12.75px;margin-top:4px}
+ .section+.section{margin-top:28px}
+ dialog{width:100%;max-height:92dvh}
+ .orderRow{gap:8px;min-height:62px}
+ .orderRow strong{font-size:15px}
+ .orderRow .pic{width:31px;height:31px;font-size:23px}
+ .orderRow .pic svg{max-height:31px}
+ .handle,.orderMove button{width:37px;height:42px}
+ .editorIcon{gap:15px}
+ .editorIcon>.pic{width:70px;height:68px;font-size:42px}
+ .iconChoice button{padding-inline:10px}
+ .pickActions{gap:3px}
+ .pickActions .uploadAction{padding-inline:10px}
+ .orderMove{gap:1px}
+}
+@media(max-width:375px){
+ .viewBar button{padding:8px 10px;font-size:13px}
+ #organize{padding-left:4px}
+ .viewBar .i{width:16px;height:16px}
+ #appSections.gallery .rows{column-gap:12px}
+ .gallery .entry .pic{width:74px;height:68px;font-size:44px}
+ .gallery .entry b{font-size:16px}
+ .editorIcon{gap:9px}.editorIcon>.pic{width:55px;height:54px;font-size:36px}
+ .iconChoice button{gap:4px;padding-inline:7px}
+ .iconChoice .i{width:15px}
+ .content{padding-inline:16px}
+ .sync{max-width:79px;text-align:start;line-height:1.2}
+ .sync:before{flex:none}
+ .orderRow{gap:5px}
+ .orderMove button{width:34px}
+ .actions button{font-size:14px}
+}
 </style>
 </head>
 <body>
-<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.5 4.5l1.6 1.6m11.8 11.8 1.6 1.6m0-15-1.6 1.6M6.1 17.9l-1.6 1.6"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 14a9.8 9.8 0 0 1-11.4-11.5A9.7 9.7 0 1 0 21.5 14Z"/></symbol><symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="closeX" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol></defs></svg>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.5 4.5l1.6 1.6m11.8 11.8 1.6 1.6m0-15-1.6 1.6M6.1 17.9l-1.6 1.6"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 14a9.8 9.8 0 0 1-11.4-11.5A9.7 9.7 0 1 0 21.5 14Z"/></symbol><symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="closeX" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="matrix" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="lines" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+<symbol id="order" viewBox="0 0 24 24"><path d="M7 20V4M2.8 8.5 7 4l4.2 4.5M17 4v16m-4.2-4.5L17 20l4.2-4.5"/></symbol>
+<symbol id="grip" viewBox="0 0 24 24"><g stroke-width="3.1"><path d="M9 5h.02M15 5h.02M9 12h.02M15 12h.02M9 19h.02M15 19h.02"/></g></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 19 6-6 3 3 4-5 4 4"/></symbol>
+<symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M8.7 10v.3m6.6-.3v.3M8.2 14.2a4.5 4.5 0 0 0 7.6 0"/></symbol></defs></svg>
 <main class="page">
   <header>
     <div class="brand"><svg viewBox="0 0 36 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.5 16.5h-6a9 9 0 0 1-9-9v-6h6a9 9 0 0 1 9 9zm3 0v-6a9 9 0 0 1 9-9h6v6a9 9 0 0 1-9 9zm0 3h6a9 9 0 0 1 9 9v6h-6a9 9 0 0 1-9-9zm-3 0v6a9 9 0 0 1-9 9h-6v-6a9 9 0 0 1 9-9z"/></svg> Panel personal</div>
     <div class="tools">
-      <span class="sync" id="status" role="status">Conectando…</span>
+      <button type="button" class="sync" id="status" disabled aria-live="polite">Conectando…</button>
       <button class="icon" id="themeBtn" aria-label="Cambiar tema"><svg class="i sun" aria-hidden="true"><use href="#sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#moon"/></svg></button>
       <button class="icon" id="settingsBtn" aria-label="Editar apps" title="Editar apps"><svg class="i" aria-hidden="true"><use href="#settings"/></svg></button>
     </div>
@@ -330,6 +464,13 @@ input{width:100%;padding:9px 12px;background:var(--input);border:1px solid var(-
   </g>
 </svg>
   </div>
+<div class="viewBar">
+    <div class="switcher" role="group" aria-label="Vista de las apps">
+      <button type="button" id="galleryBtn" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#matrix"/></svg>Galería</button>
+      <button type="button" id="listBtn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#lines"/></svg>Lista</button>
+    </div>
+    <button id="organize" type="button"><svg class="i" aria-hidden="true"><use href="#order"/></svg>Ordenar</button>
+  </div>
   <div id="appSections"></div>
   <button class="add" id="quickAdd"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Agregar app</button>
 </main>
@@ -337,10 +478,26 @@ input{width:100%;padding:9px 12px;background:var(--input);border:1px solid var(-
   <div class="editTop"><h2 id="edTitle">Editar apps</h2><button class="icon" id="close" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#closeX"/></svg></button></div>
   <div class="content">
     <div id="appEditorList"></div>
+    <datalist id="knownCats"></datalist>
     <button class="add" id="btnAddApp"><svg class="i" aria-hidden="true"><use href="#plus"/></svg>Agregar app</button>
+    <div id="orderPane" hidden>
+      <label class="toggleLabel"><input type="checkbox" id="groupsOn" role="switch" checked> Agrupar por categoría</label>
+      <p id="orderTip">Arrastra los puntos o usa las flechas.</p>
+      <div id="orderList"></div>
+      <span id="movement" class="sr" role="status"></span>
+    </div>
   </div>
   <p id="error" role="alert"></p>
   <div class="actions"><button class="cancel" id="btnCancel">Cancelar</button><button class="save" id="btnSave">Guardar cambios</button></div>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="editTop"><h2 id="reviewTitle">Dos versiones del panel</h2><button class="icon" id="hideReview" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#closeX"/></svg></button></div>
+  <div class="content">
+   <p>El panel también cambió en otro dispositivo. Elige qué lista conservar en ambos.</p>
+   <div id="compare"></div>
+   <p id="reviewInfo" role="alert"></p>
+  </div>
+  <div class="actions"><button class="cancel" id="chooseRemote">Usar la nube</button><button class="save" id="chooseLocal">Usar esta lista</button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 <template id="market"><svg class="market-art" viewBox="0 0 212 188" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -419,7 +576,7 @@ const DEFAULTS = [
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',txt='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
 const copy=a=>a.map(x=>({...x}));
-let apps=copy(DEFAULTS), draft=[], openingState='', write, ready=false, notice;
+let apps=copy(DEFAULTS),draft=[],openingState='',notice;
 const editor=$('editor');
 function sync(label,state=''){ $('status').textContent=label;$('status').dataset.state=state }
 function theme(t){
@@ -439,103 +596,540 @@ function dateLabel(){
   $('today').textContent=date[0].toUpperCase()+date.slice(1);
 }
 dateLabel();window.addEventListener('pageshow',dateLabel);document.addEventListener('visibilitychange',dateLabel);
-function picture(a){
-  const p=el('span','pic');p.setAttribute('aria-hidden','true');
-  const tpl=a.emoji==='🛒'?'market':a.emoji==='📊'?'debt':'';
-  if(tpl)p.append($(tpl).content.cloneNode(true));else p.textContent=a.emoji||'📦';
-  return p;
-}
+
 function linkFor(value){
-  if(!value?.trim())return '';
+  if(typeof value!=='string'||!value.trim())return '';
   try{const url=new URL(value.trim(),document.baseURI);
     if(['https:','http:','mailto:','tel:'].includes(url.protocol)||(location.protocol==='file:'&&url.protocol==='file:'))return url.href;
   }catch{}
   return '';
 }
+
+const content=editor.querySelector('.content');
+function glyph(key){
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+ svg.classList.add('i');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#'+key);svg.append(use);return svg;
+}
+function button(text,icon='',cls='',title=''){
+ const b=el('button',cls,text);b.type='button';
+ if(icon)b.prepend(glyph(icon));
+ if(title){b.title=title;b.setAttribute('aria-label',title)}
+ return b;
+}
+function flash(text){
+ clearTimeout(notice);$('toast').textContent=text;$('toast').hidden=false;
+ notice=setTimeout(()=>$('toast').hidden=true,3000);
+}
+function getLocal(key){try{return localStorage.getItem(key)}catch{return null}}
+function putLocal(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+const catOf=a=>String(a.cat||'').trim()||'Otras';
+const catName=cat=>cat==='💰 Finanzas'?'Finanzas':cat==='📦 Otras'?'Otras':cat;
+function groupApps(list,yes){
+ if(!yes)return [['',list.slice()]];
+ const groups=new Map();
+ for(const a of list){
+  const cat=catOf(a);
+  if(!groups.has(cat))groups.set(cat,[]);
+  groups.get(cat).push(a);
+ }
+ return Array.from(groups);
+}
+let mode='edit',view=getLocal('hub_view')==='list'?'list':'gallery',grouped=getLocal('hub_grouped')!=='no';
+let editToken=0,pendingImages=new Set(),saving=false;
+function setView(which){
+ view=which;
+ $('galleryBtn').setAttribute('aria-pressed',String(which==='gallery'));
+ $('listBtn').setAttribute('aria-pressed',String(which==='list'));
+ $('appSections').className=which;
+}
+$('galleryBtn').onclick=()=>{setView('gallery');putLocal('hub_view',view)};
+$('listBtn').onclick=()=>{setView('list');putLocal('hub_view',view)};
 function render(){
-  const sections=$('appSections'),groups=new Map();
-  sections.replaceChildren();
-  for(const a of apps){
-    const cat=a.cat?.trim()||'Otras';
-    if(!groups.has(cat))groups.set(cat,[]);
-    groups.get(cat).push(a);
+ setView(view);
+ const sections=$('appSections');
+ sections.replaceChildren();
+ $('organize').disabled=apps.length===0;
+ if(!apps.length){sections.append(el('p','empty','Agrega tu primera app para tenerla a mano.'));return}
+ for(const [cat,items] of groupApps(apps,grouped)){
+  const section=el('section','section'),rows=el('div','rows'+(items.length===2?' pair':''));
+  if(cat)section.append(el('h2','caption',catName(cat)));
+  section.append(rows);
+  for(const a of items){
+   const url=linkFor(a.url),row=el(url?'a':'div','entry'),info=el('span','info');
+   info.append(el('b','',a.name||'App'));
+   if(a.desc)info.append(el('small','',a.desc));
+   row.append(picture(a),info);
+   if(url){row.href=url;row.target='_blank';row.rel='noopener noreferrer';row.append(glyph('arrow'))}
+   rows.append(row);
   }
-  for(const [cat,items] of groups){
-    const section=el('section','section'),rows=el('div','rows');
-    section.append(el('h2','caption',cat==='💰 Finanzas'?'Finanzas':cat),rows);
-    for(const a of items){
-      const url=linkFor(a.url),row=el(url?'a':'div','entry'),info=el('span');
-      info.append(el('b','',a.name||'App'));
-      if(a.desc)info.append(el('small','',a.desc));
-      row.append(picture(a),info);
-      if(url){
-        row.href=url;row.target='_blank';row.rel='noopener noreferrer';
-        row.insertAdjacentHTML('beforeend','<svg class="i" aria-hidden="true"><use href="#arrow"/></svg>');
-      }
-      rows.append(row);
-    }
-    sections.append(section);
-  }
+  sections.append(section);
+ }
 }
 function editRow(a,open=false){
-  const item=el('details'),head=el('summary'),title=el('strong','',a.name||'App'),grid=el('div','grid');
-  head.append(picture(a),title);
-  head.insertAdjacentHTML('beforeend','<svg class="i" aria-hidden="true"><use href="#down"/></svg>');
-  for(const [key,name] of [['emoji','Ícono'],['name','Nombre'],['desc','Descripción'],['url','Enlace'],['cat','Categoría']]){
-    const label=el('label','',name),input=el('input');
-    input.value=a[key]||''; input.dataset.f=key;
-    if(key==='url'){input.type='url';input.placeholder='https://';input.autocapitalize='none';input.spellcheck=false}
-    if(key==='emoji')input.maxLength=18;
-    input.oninput=()=>{
-      a[key]=input.value;
-      if(key==='emoji')head.firstChild.replaceWith(picture(a));
-      if(key==='name')title.textContent=a.name||'App';
-      $('error').textContent='';
-    };
-    label.append(input);grid.append(label);
-  }
-  const del=el('button','remove','Eliminar app');
-  del.onclick=()=>{draft=draft.filter(x=>x!==a);item.remove();$('error').textContent=''};
-  item.append(head,grid,del);item.open=open;$('appEditorList').append(item);
-  return item;
+ const item=el('details'),head=el('summary'),title=el('strong','',a.name||'App'),cat=el('small','',catName(catOf(a))),grid=el('div','grid');
+ head.append(picture(a),title,cat,glyph('down'));
+ grid.append(iconEditor(a,head,item));
+ for(const [key,name] of [['name','Nombre'],['desc','Descripción'],['url','Enlace'],['cat','Categoría']]){
+  const label=el('label','',name),input=el('input');
+  input.value=a[key]||'';input.dataset.f=key;
+  if(key==='url'){input.type='url';input.placeholder='https://';input.autocapitalize='none';input.spellcheck=false}
+  if(key==='cat')input.setAttribute('list','knownCats');
+  input.oninput=()=>{
+   a[key]=input.value;
+   if(key==='name')title.textContent=a.name||'App';
+   if(key==='cat')cat.textContent=catName(catOf(a));
+   $('error').textContent='';
+  };
+  label.append(input);grid.append(label);
+ }
+ const del=button('Eliminar app','','remove');
+ del.onclick=()=>{
+  draft=draft.filter(x=>x!==a);pendingImages.delete(a);updateSave();item.remove();$('error').textContent='';
+ };
+ item.append(head,grid,del);item.open=open;$('appEditorList').append(item);
+ return item;
 }
 function add(){
-  const a={id:'app_'+Date.now(),emoji:'📦',name:'Nueva app',desc:'',url:'',cat:'📦 Otras'};
-  draft.push(a);
-  const item=editRow(a,true);
-  item.querySelector('[data-f="name"]').select();item.scrollIntoView({block:'nearest'});
+ const a={id:'app_'+Date.now(),emoji:'📦',name:'Nueva app',desc:'',url:'',cat:'📦 Otras'};
+ draft.push(a);
+ const item=editRow(a,true);
+ const input=item.querySelector('[data-f="name"]');
+ input.focus();input.select();item.scrollIntoView({block:'nearest'});
 }
-function show(newOne){
-  openingState=JSON.stringify(apps);draft=copy(apps);
-  $('error').textContent='';$('appEditorList').replaceChildren();draft.forEach(a=>editRow(a));
-  editor.showModal();editor.querySelector('.content').scrollTop=0;if(newOne)add();
+function updateSave(){
+ $('btnSave').disabled=saving||pendingImages.size>0;
+ $('btnSave').textContent=saving?'Guardando…':pendingImages.size?'Preparando imagen…':'Guardar cambios';
 }
-$('settingsBtn').onclick=()=>show(false);$('quickAdd').onclick=()=>show(true);
+function show(nextMode,newOne=false){
+ if(saving)return;
+ mode=nextMode;editToken++;pendingImages.clear();updateSave();
+ openingState=signature(apps);draft=copy(apps);
+ const sorting=mode==='sort';
+ $('edTitle').textContent=sorting?'Ordenar apps':'Editar apps';
+ $('appEditorList').hidden=$('btnAddApp').hidden=sorting;
+ $('orderPane').hidden=!sorting;
+ $('error').textContent='';
+ $('appEditorList').replaceChildren();$('orderList').replaceChildren();
+ if(sorting){
+  $('groupsOn').checked=grouped;
+  drawOrder();
+ }else{
+  $('knownCats').replaceChildren(...[...new Set(draft.map(catOf))].map(name=>{const opt=el('option');opt.value=name;return opt}));
+  draft.forEach(a=>editRow(a));
+ }
+ editor.showModal();content.scrollTop=0;
+ if(newOne)add();
+}
+$('settingsBtn').onclick=()=>show('edit');$('quickAdd').onclick=()=>show('edit',true);
+$('organize').onclick=()=>show('sort');
 $('btnAddApp').onclick=add;
-$('btnCancel').onclick=$('close').onclick=()=>editor.close();
-editor.onclick=e=>{if(e.target===editor){const r=editor.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)editor.close()}};
-$('btnSave').onclick=async()=>{
-  if(!write||!ready){$('error').textContent='Espera a que se conecte tu panel para guardar.';return}
-  if(openingState!==JSON.stringify(apps)){$('error').textContent='Tu lista cambió en otro dispositivo. Vuelve a abrir el editor para revisarla.';return}
-  const bad=draft.findIndex(a=>a.url?.trim()&&!linkFor(a.url));
-  if(bad>=0){
-    const row=$('appEditorList').children[bad];row.open=true;row.querySelector('[data-f="url"]').focus();
-    $('error').textContent='Revisa el enlace de esta app.';return
-  }
-  $('btnSave').disabled=true;$('btnSave').textContent='Guardando…';
-  const next=copy(draft);
-  try{
-    await write(next);editor.close();
-    clearTimeout(notice);$('toast').textContent='Cambios guardados';$('toast').hidden=false;
-    notice=setTimeout(()=>$('toast').hidden=true,2400);
-  } catch{$('error').textContent='No se pudieron guardar los cambios. Revisa la conexión y vuelve a intentar.'}
-  finally{$('btnSave').disabled=false;$('btnSave').textContent='Guardar cambios'}
+$('btnCancel').onclick=$('close').onclick=()=>{if(!saving)editor.close()};
+editor.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
+editor.addEventListener('close',()=>{editToken++;cancelMove();pendingImages.clear()});
+editor.onclick=e=>{
+ if(e.target!==editor||saving)return;
+ const r=editor.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)editor.close();
 };
-render();
-async function connect(){
+$('btnSave').onclick=async()=>{
+ if(saving||pendingImages.size||moving)return;
+ if(openingState!==signature(apps)){$('error').textContent='El panel cambió en otro dispositivo. Vuelve a abrirlo para revisar la lista.';return}
+ if(mode==='edit'){
+  const bad=draft.findIndex(a=>String(a.url||'').trim()&&!linkFor(a.url));
+  if(bad>=0){
+   const row=$('appEditorList').children[bad];row.open=true;row.querySelector('[data-f="url"]').focus();
+   $('error').textContent='Revisa el enlace de esta app.';return
+  }
+ }
+ saving=true;updateSave();
+ try{
+  if(signature(draft)!==openingState)await saveApps(copy(draft));
+  if(mode==='sort'){
+   grouped=$('groupsOn').checked;putLocal('hub_grouped',grouped?'yes':'no');
+  }
+  render();editor.close();
+  flash(pendingBase!==null&&!online?'Guardado en este dispositivo':'Cambios guardados');
+ }catch(err){$('error').textContent=err.message||'No pude guardar los cambios.'}
+ finally{saving=false;updateSave()}
+};
+function usableImage(src){
+ return typeof src==='string'&&src.length<440000&&/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(src);
+}
+function picture(a){
+ const out=el('span','pic');out.setAttribute('aria-hidden','true');
+ function fallback(){
+  out.classList.remove('withImage');out.replaceChildren();
+  const tpl=a.emoji==='🛒'?'market':a.emoji==='📊'?'debt':'';
+  if(tpl)out.append($(tpl).content.cloneNode(true));else out.textContent=a.emoji||'📦';
+ }
+ if(!usableImage(a.iconImage)){fallback();return out}
+ const img=el('img');
+ img.alt='';img.draggable=false;img.onerror=fallback;img.src=a.iconImage;
+ out.classList.add('withImage');out.append(img);
+ return out;
+}
+async function loadIcon(file){
+ if(file.size>16*1024*1024)throw Error('Elige una imagen de menos de 16 MB.');
+ if(!/^image\/(png|webp|jpeg|gif|avif|svg\+xml|x-png)$/i.test(file.type)&&!(file.type===''&&/\.(png|webp|jpe?g|svg|gif|avif)$/i.test(file.name)))throw Error('Prueba con una imagen PNG, WebP, JPG o SVG.');
+ const img=new Image(),src=URL.createObjectURL(file);
+ try{
+  await new Promise((resolve,reject)=>{
+   img.onload=resolve;img.onerror=()=>reject(Error('No se pudo leer la imagen. Prueba con PNG o WebP.'));img.src=src;
+  });
+  const w=img.naturalWidth,h=img.naturalHeight;
+  if(!w||!h||w*h>60000000)throw Error('Usa una imagen más pequeña.');
+  const s=Math.min(file.type==='image/svg+xml'?Infinity:1,256/Math.max(w,h));
+  const c=el('canvas');
+  c.width=Math.max(1,Math.round(s*w));c.height=Math.max(1,Math.round(s*h));
+  const ctx=c.getContext('2d',{alpha:true,willReadFrequently:true});
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,0,0,c.width,c.height);
+  return ctx.getImageData(0,0,c.width,c.height);
+ }finally{URL.revokeObjectURL(src)}
+}
+// Only remove pixels connected to an outer edge and close to a shared corner color.
+function clearFlatBackground(pixels,w,h){
+ const n=w*h;
+ const corners=[0,w-1,n-w,n-1].filter(k=>pixels[k*4+3]>=235);
+ const distance=(a,b)=>Math.max(...[0,1,2].map(i=>Math.abs(pixels[a*4+i]-pixels[b*4+i])));
+ const votes=k=>corners.filter(j=>distance(j,k)<22).length;
+ const sample=corners.sort((a,b)=>votes(b)-votes(a))[0];
+ if(sample===undefined||votes(sample)<3)throw Error('No encontré un fondo liso. Conservé el original.');
+ const seen=new Uint8Array(n),queue=new Uint32Array(n);
+ let start=0,end=0;
+ function visit(index){
+  if(seen[index])return;
+  seen[index]=1;
+  const d=distance(sample,index);
+  if(d>48)return;
+  if(d>21){pixels[index*4+3]=Math.round(pixels[index*4+3]*(d-21)/27);return}
+  pixels[index*4+3]=0;queue[end++]=index;
+ }
+ for(let x=0;x<w;x++){visit(x);visit(n-w+x)}
+ for(let y=0;y<h;y++){visit(y*w);visit(y*w+w-1)}
+ while(start<end){
+  const k=queue[start++];
+  if(k%w)visit(k-1);if(k%w<w-1)visit(k+1);
+  if(k>=w)visit(k-w);if(k<n-w)visit(k+w);
+ }
+ if(end>=n*.998||end<1)throw Error('El fondo y el ícono se parecen demasiado. Conservé la imagen.');
+}
+function iconPng(source,clear){
+ const w=source.width,h=source.height,c=el('canvas'),ctx=c.getContext('2d',{alpha:true});
+ const frame=ctx.createImageData(w,h),px=frame.data;
+ px.set(source.data);
+ if(clear)clearFlatBackground(px,w,h);
+ let left=w,right=-1,top=h,bottom=-1;
+ for(let k=0;k<w*h;k++){
+  if(px[4*k+3]<5)continue;
+  const x=k%w,y=Math.floor(k/w);
+  left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+ }
+ if(right<left)throw Error('La imagen está vacía. Elige otra.');
+ c.width=right-left+1;c.height=bottom-top+1;
+ ctx.putImageData(frame,-left,-top);
+ const result=c.toDataURL('image/png');
+ if(!usableImage(result))throw Error('No pude preparar la imagen. Prueba con otro archivo.');
+ return result;
+}
+function iconEditor(a,head,item){
+ const area=el('div','editorIcon'),control=el('div','iconControls'),options=el('div','iconChoice');
+ const emojiBtn=button('Emoji','smile'),imageBtn=button('Imagen','photo');
+ options.setAttribute('role','group');options.setAttribute('aria-label','Tipo de ícono');
+ options.append(emojiBtn,imageBtn);
+ const emojiLabel=el('label','emojiField'),emoji=el('input');
+ emoji.value=a.emoji||'';emoji.dataset.f='emoji';emoji.maxLength=18;emoji.placeholder='Elige un emoji';
+ emojiLabel.append(el('span','sr','Emoji de la app'),emoji);emoji.setAttribute('aria-label','Emoji de la app');
+ const menu=el('div','imageMenu'),pick=el('input'),pickRow=el('div','pickActions'),load=button('Subir imagen','photo','uploadAction'),remove=button('Quitar','','clearIcon');
+ pick.type='file';pick.hidden=true;pick.accept='image/png,image/webp,image/jpeg,image/gif,image/avif,image/svg+xml,.svg';
+ pick.setAttribute('aria-label','Archivo del ícono');
+ const hint=el('p'),toggle=el('label','toggleLabel'),flat=el('input');
+ hint.setAttribute('role','status');flat.type='checkbox';toggle.append(flat,document.createTextNode('Quitar fondo liso'));
+ pickRow.append(load,remove);menu.append(pick,pickRow,toggle,hint);
+ control.append(options,emojiLabel,menu);
+ area.append(picture(a),control);
+ let imgMode=usableImage(a.iconImage),stored=imgMode?a.iconImage:'',raw=null;
+ const opened=editToken;
+ function feedback(text,error=false){
+  hint.textContent=text;hint.dataset.error=String(error);
+ }
+ function refresh(){
+  if(imgMode&&stored)a.iconImage=stored;else delete a.iconImage;
+  area.firstChild.replaceWith(picture(a));head.firstChild.replaceWith(picture(a));
+  emojiBtn.setAttribute('aria-pressed',String(!imgMode));imageBtn.setAttribute('aria-pressed',String(imgMode));
+  emojiLabel.hidden=imgMode;menu.hidden=!imgMode;remove.hidden=!stored;
+  load.replaceChildren(glyph('photo'),document.createTextNode(stored?'Cambiar imagen':'Subir imagen'));
+  toggle.hidden=!raw;
+  feedback(!stored?'PNG, WebP, SVG o JPG. Se conserva la transparencia.':raw?'Vista previa del ícono que se guardará.':'Puedes cambiar la imagen o volver al emoji.');
+ }
+ emoji.oninput=()=>{a.emoji=emoji.value;refresh()};
+ emojiBtn.onclick=()=>{imgMode=false;refresh();emoji.focus();emoji.select()};
+ imageBtn.onclick=()=>{imgMode=true;refresh();load.focus()};
+ load.onclick=()=>{pick.value='';pick.click()};
+ remove.onclick=()=>{raw=null;stored='';flat.checked=false;imgMode=false;refresh()};
+ pick.onchange=async()=>{
+  const file=pick.files?.[0];if(!file)return;
+  pendingImages.add(a);updateSave();feedback('Preparando imagen…');
+  for(const ctrl of [imageBtn,emojiBtn,load,remove,flat])ctrl.disabled=true;
   try{
-    const [{initializeApp},{getDatabase,ref,set,onValue}]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js')]);
-    const firebaseConfig = {
+   const data=await loadIcon(file);
+   if(!item.isConnected||editToken!==opened)return;
+   const encoded=iconPng(data,false);
+   raw=data;stored=encoded;flat.checked=false;imgMode=true;refresh();
+  }catch(e){feedback(e.message||'No pude abrir la imagen.',true)}
+  finally{
+   for(const ctrl of [imageBtn,emojiBtn,load,remove,flat])ctrl.disabled=false;
+   pendingImages.delete(a);if(editToken===opened)updateSave();
+  }
+ };
+ flat.onchange=()=>{
+  try{stored=iconPng(raw,flat.checked);refresh()}
+  catch(e){flat.checked=false;feedback(e.message,true)}
+ };
+ // A saved icon can also be cleaned up without selecting the file again.
+ if(stored){
+  const original=stored,preview=new Image();
+  preview.onload=()=>{
+   if(stored!==original||raw||editToken!==opened||!item.isConnected)return;
+   if(preview.naturalWidth>256||preview.naturalHeight>256)return;
+   try{
+    const c=el('canvas');c.width=preview.naturalWidth;c.height=preview.naturalHeight;
+    const ctx=c.getContext('2d');ctx.drawImage(preview,0,0);
+    raw=ctx.getImageData(0,0,c.width,c.height);
+    toggle.hidden=false;
+   }catch{}
+  };
+  preview.src=original;
+ }
+ refresh();return area;
+}
+let moving=null;
+const orderList=$('orderList');
+function arrange(groupIndex,from,to){
+ const sets=groupApps(draft,$('groupsOn').checked);
+ const movingCategory=groupIndex===null;
+ const list=movingCategory?sets:sets[groupIndex][1];
+ if(from===to||to<0||to>=list.length)return;
+ const [entry]=list.splice(from,1);list.splice(to,0,entry);
+ draft=sets.flatMap(([,items])=>items);
+ drawOrder();
+ const name=movingCategory?catName(entry[0]):entry.name||'App';
+ $('movement').textContent=name+', posición '+(to+1)+' de '+list.length;
+ const target=movingCategory?orderList.children[to].querySelector('button:not(:disabled)'):orderList.children[groupIndex].querySelectorAll('.handle')[to];
+ target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'});
+}
+function arrows(name,groupIndex,n,limit){
+ const controls=el('div','orderMove');
+ for(const step of [-1,1]){
+  const b=button('',step<0?'up':'down','',(step<0?'Subir ':'Bajar ')+name);
+  b.disabled=n+step<0||n+step>=limit;
+  b.onclick=()=>arrange(groupIndex,n,n+step);controls.append(b);
+ }
+ return controls;
+}
+function drawOrder(){
+ const on=$('groupsOn').checked;
+ const sets=groupApps(draft,on);
+ orderList.replaceChildren();
+ $('orderTip').textContent=on?'Arrastra desde los puntos o usa las flechas. Desactiva la agrupación para mezclar categorías.':'Arrastra desde los puntos o usa las flechas para mover cualquier app.';
+ sets.forEach(([cat,items],gi)=>{
+  const section=el('div','orderGroup'),rows=el('div','sortedApps');
+  if(cat){
+   const h=el('div','orderSection');
+   h.append(el('strong','',catName(cat)));
+   if(sets.length>1)h.append(arrows('categoría '+catName(cat),null,gi,sets.length));
+   section.append(h);
+  }
+  items.forEach((a,n)=>{
+   const name=a.name||'App',row=el('div','orderRow');
+   const grip=button('','grip','handle','Mover '+name);
+   grip.setAttribute('aria-describedby','orderTip');
+   grip.onkeydown=e=>{
+    const dest={ArrowUp:n-1,ArrowDown:n+1,Home:0,End:items.length-1}[e.key];
+    if(dest!==undefined){e.preventDefault();arrange(gi,n,dest)}
+   };
+   grip.onpointerdown=e=>startMove(e,gi,n,row,rows);
+   row.append(grip,picture(a),el('strong','',name),arrows(name,gi,n,items.length));
+   rows.append(row);
+  });
+  section.append(rows);orderList.append(section);
+ });
+}
+$('groupsOn').onchange=()=>{cancelMove();drawOrder()};
+function startMove(e,gi,n,row,rows){
+ if(moving||e.isPrimary===false||e.button!==0||rows.children.length<2)return;
+ e.preventDefault();
+ const rect=row.getBoundingClientRect(),ghost=row.cloneNode(true);
+ ghost.classList.add('ghost');ghost.setAttribute('aria-hidden','true');ghost.inert=true;
+ Object.assign(ghost.style,{left:rect.left+'px',width:rect.width+'px',height:rect.height+'px',top:rect.top+'px'});
+ editor.append(ghost);row.classList.add('moving');editor.classList.add('dragging');
+ moving={id:e.pointerId,gi,n,row,rows,ghost,dy:e.clientY-rect.top,y:e.clientY,frame:0};
+ try{orderList.setPointerCapture(e.pointerId)}catch{}
+}
+function previewMove(){
+ if(!moving)return;
+ const m=moving,top=m.y-m.dy;
+ m.frame=0;
+ const bounds=content.getBoundingClientRect();
+ const v=m.y<bounds.top+40?-10:m.y>bounds.bottom-40?10:0;
+ const before=content.scrollTop;
+ if(v)content.scrollTop+=v;
+ const r=m.rows.getBoundingClientRect(),h=m.row.offsetHeight;
+ const y=Math.max(r.top,Math.min(top,r.bottom-h));
+ m.ghost.style.top=Math.max(bounds.top,Math.min(y,bounds.bottom-h))+'px';
+ const center=y+h/2;
+ const next=Array.from(m.rows.children).find(row=>{
+  if(row===m.row)return false;
+  const p=row.getBoundingClientRect();return center<p.top+p.height/2;
+ });
+ if(m.row.nextElementSibling!==(next||null))m.rows.insertBefore(m.row,next||null);
+ if(v&&before!==content.scrollTop)m.frame=requestAnimationFrame(previewMove);
+}
+function cancelMove(){
+ if(!moving)return;
+ const m=moving;moving=null;cancelAnimationFrame(m.frame);
+ m.ghost.remove();m.row.classList.remove('moving');editor.classList.remove('dragging');
+ const others=Array.from(m.rows.children).filter(row=>row!==m.row);
+ m.rows.insertBefore(m.row,others[m.n]||null);
+ if(orderList.hasPointerCapture?.(m.id))orderList.releasePointerCapture(m.id);
+}
+window.addEventListener('pointermove',e=>{
+ if(!moving||e.pointerId!==moving.id)return;
+ moving.y=e.clientY;
+ if(!moving.frame)moving.frame=requestAnimationFrame(previewMove);
+});
+window.addEventListener('pointerup',e=>{
+ if(!moving||e.pointerId!==moving.id)return;
+ const m=moving;
+ m.y=e.clientY;cancelAnimationFrame(m.frame);previewMove();
+ const idx=Array.from(m.rows.children).indexOf(m.row);
+ cancelMove();arrange(m.gi,m.n,idx);
+});
+window.addEventListener('pointercancel',cancelMove);
+window.addEventListener('blur',cancelMove);
+orderList.addEventListener('lostpointercapture',cancelMove);
+// A pending edit remembers exactly which list it started from. A reconnect
+// must not replace a different list that was saved on another device.
+const cacheName='hub_apps_cache_v2';
+let pendingBase=null,remoteList=null,online=false,sending=null,cloudWrite=null,cloudError=false;
+let conflict=false,memoryWarning=false,reviewed='';
+function signature(rows){
+ return JSON.stringify(rows.map(row=>Object.keys(row).sort().map(k=>[k,row[k]])));
+}
+function matches(a,b){return a!==null&&b!==null&&signature(a)===signature(b)}
+function validList(rows){return Array.isArray(rows)&&rows.every(a=>a&&typeof a==='object'&&!Array.isArray(a))}
+function fromCloud(value){
+ if(value===null)return copy(DEFAULTS);
+ if(value?.empty===true)return [];
+ if(Array.isArray(value)){
+  const rows=value.filter(Boolean);
+  if(validList(rows))return rows;
+ }
+ throw Error('Formato de datos desconocido');
+}
+function cache(rows,base){
+ return putLocal(cacheName,JSON.stringify({items:rows,base}));
+}
+function savedState(){
+ try{
+  const value=JSON.parse(getLocal(cacheName));
+  if(validList(value?.items)&&(value.base===null||validList(value.base))){
+   apps=value.items;pendingBase=value.base;
+  }
+ }catch{}
+}
+function statusPanel(){
+ const b=$('status');
+ b.disabled=true;b.title='';
+ if(conflict){
+  sync('Revisar cambios','conflict');b.title='Elige entre los cambios de este dispositivo y la nube';b.disabled=false;
+ }else if(cloudError&&pendingBase!==null){
+  sync('Reintentar','off');b.disabled=false;b.title='Volver a enviar los cambios guardados aquí';
+ }else if(memoryWarning&&pendingBase!==null)sync('Revisar espacio','off');
+ else if(pendingBase!==null)sync(online&&sending?'Guardando…':'Guardado aquí',online&&sending?'':'off');
+ else if(online&&remoteList!==null&&!cloudError)sync('Sincronizado','ok');
+ else if(!online||cloudError)sync('Sin conexión','off');
+ else sync('Conectando…');
+}
+function receive(rows){
+ remoteList=copy(rows);cloudError=false;
+ if(pendingBase!==null&&sending&&matches(rows,sending)&&!matches(apps,rows)){
+  pendingBase=copy(rows);cache(apps,pendingBase);
+ }
+ if(pendingBase===null||matches(apps,rows)){
+  pendingBase=null;conflict=false;apps=copy(rows);
+  memoryWarning=!cache(apps,null);
+  if(memoryWarning){try{localStorage.removeItem(cacheName)}catch{}}
+  render();
+ }else conflict=!matches(pendingBase,rows);
+ statusPanel();
+ if(!sending&&!conflict&&pendingBase!==null)void pushPending();
+}
+async function pushPending(){
+ if(!online||!cloudWrite||sending||remoteList===null||conflict||pendingBase===null||cloudError)return;
+ if(!matches(pendingBase,remoteList)){conflict=true;statusPanel();return}
+ const desired=copy(apps),previous=copy(pendingBase);
+ sending=desired;statusPanel();
+ try{
+  const result=await cloudWrite(desired,previous);
+  if(result.committed&&pendingBase!==null&&matches(pendingBase,previous))pendingBase=copy(desired);
+  receive(result.rows);
+  if(!result.committed&&matches(result.rows,previous)&&!matches(desired,previous))cloudError=true;
+ }catch{cloudError=true}
+ finally{
+  sending=null;statusPanel();
+  if(pendingBase!==null&&!cloudError&&!conflict&&online)void pushPending();
+ }
+}
+async function saveApps(next){
+ const previous=pendingBase??copy(apps);
+ if(!cache(next,previous)){
+  if(!online||!cloudWrite||sending||conflict||!matches(previous,remoteList))
+   throw Error('Falta espacio local para guardar los cambios. Conéctate o usa imágenes más pequeñas.');
+  const result=await cloudWrite(next,previous);
+  if(!result.committed&&!matches(result.rows,next)){receive(result.rows);throw Error('La lista cambió en otro dispositivo. Revisa los cambios y vuelve a intentarlo.')}
+  receive(result.rows);return;
+ }
+ apps=next;pendingBase=previous;memoryWarning=false;cloudError=false;
+ statusPanel();void pushPending();
+}
+function connection(state){
+ online=state;statusPanel();
+ if(online){cloudError=false;void pushPending()}
+}
+function reviewChanges(){
+ if(!conflict||!remoteList)return;
+ reviewed=signature(remoteList);
+ $('compare').replaceChildren();
+ for(const [label,rows] of [['Aquí',apps],['En la nube',remoteList]]){
+  $('compare').append(el('b','',label+' · '+rows.length),el('p','',rows.map(a=>a.name||'App').join(', ')||'Sin apps'));
+ }
+ $('reviewInfo').textContent='';$('review').showModal();
+}
+function resolvePanel(local){
+ if(remoteList===null||reviewed!==signature(remoteList)||!conflict||sending){
+  $('reviewInfo').textContent='El panel cambió. Cierra esta ventana y revisa las dos versiones.';return
+ }
+ const chosen=copy(local?apps:remoteList),base=local?copy(remoteList):null;
+ if(!cache(chosen,base)){$('reviewInfo').textContent='Falta espacio en este dispositivo.';return}
+ apps=chosen;pendingBase=base;conflict=false;cloudError=false;
+ $('review').close();render();statusPanel();void pushPending();
+}
+$('chooseLocal').onclick=()=>resolvePanel(true);
+$('chooseRemote').onclick=()=>resolvePanel(false);
+$('hideReview').onclick=()=>$('review').close();
+$('status').onclick=()=>{
+ if(conflict)reviewChanges();
+ else{cloudError=false;statusPanel();void pushPending()}
+};
+savedState();render();
+if(pendingBase!==null)statusPanel();
+async function connect(){
+ try{
+      const [{initializeApp},{getDatabase,ref,runTransaction,onValue}]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js')]);
+
+  const firebaseConfig = {
   apiKey: "AIzaSyDvtWYwLTOwqMpRyXMloz70_K6lXg5kgng",
   authDomain: "huuub-e25b9.firebaseapp.com",
   databaseURL: "https://huuub-e25b9-default-rtdb.firebaseio.com",
@@ -548,20 +1142,20 @@ async function connect(){
 const fbApp = initializeApp(firebaseConfig);
 const db = getDatabase(fbApp);
 const APPS_REF = ref(db, 'hub/apps');
-    let online=false,received=false;
-    function status(){
-      ready=online&&received;
-      if(ready)sync('Sincronizado','ok');else if(!online)sync('Sin conexión','off');else sync('Conectando…');
-    }
-    write=list=>set(APPS_REF,list.length?list:{empty:true});
-    onValue(ref(db,'.info/connected'),s=>{online=s.val()===true;status()});
-    onValue(APPS_REF,s=>{
-      const val=s.val();
-      if(val!==null&&!Array.isArray(val)&&val?.empty!==true){received=ready=false;sync('Revisar datos','off');return}
-      apps=val===null?copy(DEFAULTS):Array.isArray(val)?val.filter(Boolean):[];
-      received=true;render();status();
-    },()=>{ready=received=false;sync('Sin conexión','off')});
-  }catch{sync('Sin conexión','off')}
+
+  cloudWrite=async (next,expected)=>{
+   const result=await runTransaction(APPS_REF,current=>{
+    if(!matches(fromCloud(current),expected))return;
+    return next.length?next:{empty:true};
+   },{applyLocally:false});
+   return {committed:result.committed,rows:fromCloud(result.snapshot.val())};
+  };
+  onValue(ref(db,'.info/connected'),s=>connection(s.val()===true));
+  onValue(APPS_REF,s=>{
+   try{receive(fromCloud(s.val()))}
+   catch{remoteList=null;cloudError=true;sync('Revisar datos','off')}
+  },()=>{remoteList=null;cloudError=true;statusPanel()});
+ }catch{connection(false)}
 }
 connect();
 </script>
